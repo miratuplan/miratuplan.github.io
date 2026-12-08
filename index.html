@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Tu Plan | Revisión gratuita de tu plan de salud</title>
+<meta name="description" content="Revisa gratis tu plan de salud con Gabriel Roa. Compara tu plan con 2.800 planes del mercado. Atención rápida y personalizada por WhatsApp.">
+<meta name="theme-color" content="#1652f0">
+<style>
+:root {
+  color-scheme: light;
+  --ink:#102654;
+  --muted:#435373;
+  --line:#d4e0f8;
+  --blue:#edf3ff;
+  --brand-blue:#1652f0;
+  --brand-blue-hover:#123dc2;
+  --accent:#00c26e;
+  --accent-hover:#00ab61;
+  --paper:#fff;
+  font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
+  color:var(--ink);
+  background:#f7faff;
+}
+* {box-sizing:border-box}
+body {margin:0;line-height:1.55}
+a {color:inherit;text-underline-offset:.23em}
+a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {outline:3px solid #1652f0;outline-offset:5px}
+.wrap {width:min(1120px, calc(100% - 64px));margin-inline:auto}
+header {background:var(--paper);border-bottom:1px solid var(--line)}
+.bar {min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+
+.brand {display:inline-flex;align-items:center;gap:9px;flex:none;text-decoration:none}
+/* Show the symbol and wordmark from the supplied logo sheet. */
+.brand-symbol,.brand-wordmark {display:block;background-image:url("assets/miratuplan-logo.png");background-repeat:no-repeat}
+.brand-symbol {width:46px;aspect-ratio:190/112;background-size:673.684% auto;background-position:8.99% 27.48%}
+.brand-wordmark {width:137px;aspect-ratio:520/106;background-size:246.154% auto;background-position:42.24% 26.23%}
+nav {display:flex;align-items:center;gap:26px;font-size:.95rem;font-weight:650}
+nav a {text-decoration:none}
+nav a:hover {text-decoration:underline}
+.button {display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:11px 20px;border-radius:10px;background:var(--brand-blue);color:white;font-weight:800;text-decoration:none;line-height:1.25}
+.button:hover {background:var(--brand-blue-hover)}
+.button.dark {background:var(--accent);color:var(--ink)}
+.button.dark:hover {background:var(--accent-hover)}
+.hero {background:var(--blue);border-bottom:1px solid var(--line)}
+.hero-grid {display:grid;grid-template-columns:1.14fr .86fr;gap:clamp(28px,6vw,88px);align-items:center;padding-block:clamp(47px,8.5vw,106px)}
+h1,h2,h3,p {margin:0}
+.kicker {font-size:.9rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#123dc2;margin-bottom:15px}
+h1 {font-size:clamp(3rem,6.4vw,5.55rem);letter-spacing:-.072em;line-height:1.01;max-width:11ch}
+.lede {font-size:clamp(1.08rem,2vw,1.23rem);color:var(--muted);max-width:44ch;margin-block:23px 28px}
+.byline {margin-top:14px;color:var(--muted);font-size:.95rem}
+.report {background:var(--ink);color:white;border-radius:24px;padding:clamp(21px,3.4vw,37px);box-shadow:0 16px 32px #10265422}
+.report h2 {color:#fff;font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.05em;line-height:1.12;margin-bottom:16px}
+.report-stat {margin-bottom:24px}
+.report-stat strong {display:block;color:var(--accent);font-size:clamp(3rem,7.5vw,5.15rem);font-weight:850;letter-spacing:-.075em;line-height:.98;font-variant-numeric:tabular-nums}
+.report-stat span {display:block;margin-top:8px;color:#e0ebff;font-weight:670}
+.report dl {margin:0}
+.report dl div {padding-block:14px;border-top:1px solid #ffffff29}
+.report dl div:last-child {padding-bottom:0}
+.report dt {font-weight:750}
+.report dd {font-size:.95rem;color:#e0ebff;margin:3px 0 0}
+.section {padding-block:clamp(45px,7vw,82px)}
+.section h2 {font-size:clamp(2rem,4vw,3.15rem);letter-spacing:-.06em;line-height:1.07;margin-bottom:25px}
+.steps {list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:step}
+.steps li {counter-increment:step;border-top:2px solid var(--ink);padding-top:17px}
+.steps li::before {content:counter(step);display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--blue);font-weight:800;margin-bottom:14px}
+.steps h3 {font-size:1.19rem;margin-bottom:5px}
+.steps p,.faq p {color:var(--muted)}
+.faq {background:white;border-block:1px solid var(--line)}
+.faq-grid {display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(15px,5vw,70px)}
+details {border-top:1px solid var(--line);padding:17px 0}
+details:last-child {border-bottom:1px solid var(--line)}
+summary {cursor:pointer;font-weight:750}
+details p {padding:9px 2px 0;max-width:57ch}
+[hidden] {display:none!important}
+.request {background:var(--blue);border-top:1px solid var(--line)}
+.request-grid {display:grid;grid-template-columns:.68fr 1.32fr;align-items:start;gap:clamp(22px,6vw,72px)}
+.request h2 {margin-bottom:13px}
+.request-intro p,.form-note {color:var(--muted)}
+.request-form,.request-fallback {background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(17px,3vw,31px)}
+.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.field label {display:block;font-weight:750;margin-bottom:5px}
+.field input,.field select {width:100%;height:48px;border:1px solid #7185a7;border-radius:8px;padding:0 11px;background:white;color:var(--ink);font:inherit}
+.field-wide {grid-column:1/-1}
+.form-note {font-size:.93rem;margin:18px 0 13px}
+button.button {border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.request-preview {margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.request-preview h3 {font-size:1.12rem}
+.request-preview p {margin:6px 0 15px;white-space:pre-line;overflow-wrap:anywhere}
+footer {padding-block:28px;background:white}
+.foot {display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;font-size:.95rem}
+.advisor {display:flex;align-items:center;gap:16px}
+.advisor-photo {position:relative;isolation:isolate;overflow:hidden;flex:none;width:clamp(70px,12vw,105px);aspect-ratio:278/408;border-radius:12px;background:var(--blue)}
+/* Frame the portrait within the original signature image. */
+.advisor-photo img {position:absolute;left:-28.78%;top:-25.98%;width:627.34%;height:auto;max-width:none;display:block}
+.advisor-name {font-size:1.27rem;line-height:1.2;margin-bottom:4px}
+.advisor-role {color:var(--muted)}
+.footer-brand {font-weight:750;margin-top:6px}
+@media (max-width:760px) {
+  .wrap {width:calc(100% - 36px)}
+  .bar {min-height:65px;gap:12px}
+  .bar nav {gap:0}
+  nav>a:not(.button) {display:none}
+  .bar .button {font-size:.85rem;min-height:42px;padding:8px 12px}
+  .brand {gap:6px}
+  .brand-symbol {width:34px}
+  .brand-wordmark {width:104px}
+  .hero-grid,.faq-grid,.steps,.request-grid,.fields {grid-template-columns:1fr}
+  .hero-grid {gap:33px}
+  .steps {gap:20px}
+  .faq h2 {margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<a class="brand" href="#" aria-label="Mira Tu Plan, inicio"><span class="brand-symbol" aria-hidden="true"></span><span class="brand-wordmark" aria-hidden="true"></span></a>
+<nav aria-label="Navegación principal">
+<a href="#como-funciona">Cómo funciona</a>
+<a href="#preguntas">Preguntas frecuentes</a>
+<a class="button dark" href="#formulario">Solicitar revisión</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero" aria-labelledby="titulo">
+<div class="wrap hero-grid">
+<div>
+<p class="kicker">Revisión gratuita de planes de salud</p>
+<h1 id="titulo">¿Tu plan de salud todavía te conviene?</h1>
+<p class="lede">Comparamos tu plan actual con <strong>2.800 planes del mercado</strong> para ver si puedes pagar menos o mejorar tu cobertura.</p>
+<a class="button" href="#formulario">Quiero revisar mi plan gratis</a>
+<p class="byline">Atención rápida y personalizada con Gabriel Roa</p>
+</div>
+<section class="report" aria-labelledby="revision">
+<div class="report-stat" aria-hidden="true"><strong>2.800</strong><span>planes de salud para comparar</span></div>
+<h2 id="revision">Qué comparamos</h2>
+<dl>
+<div><dt>Precio mensual</dt><dd>Lo que pagas hoy frente a las alternativas que se ajustan a tu presupuesto.</dd></div>
+<div><dt>Cobertura y topes</dt><dd>Cobertura, topes y copagos en consultas, urgencias y hospitalizaciones.</dd></div>
+<div><dt>Clínicas y centros médicos</dt><dd>Si el plan te sirve en los lugares donde prefieres atenderte.</dd></div>
+</dl>
+</section>
+</div>
+</section>
+<section class="section" id="como-funciona">
+<div class="wrap">
+<h2>Cómo funciona</h2>
+<ol class="steps">
+<li><h3>Completa tu solicitud</h3><p>Indica tu previsión, rango de renta y datos de contacto. Podrás revisar el resumen antes de enviarlo por WhatsApp.</p></li>
+<li><h3>Comparamos según tus prioridades</h3><p>Revisamos tu presupuesto, la cobertura que necesitas y las clínicas que usas para identificar alternativas que te sirvan.</p></li>
+<li><h3>Recibe una recomendación</h3><p>Te explico cuánto pagarías y qué cambiaría en tu cobertura. Si te conviene mantener tu plan, te lo digo directo.</p></li>
+</ol>
+</div>
+</section>
+<section class="section request" id="formulario" aria-labelledby="solicitud">
+<div class="wrap request-grid">
+<div class="request-intro">
+<p class="kicker">Revisión gratuita</p>
+<h2 id="solicitud">Cuéntame sobre tu plan</h2>
+<p>Con estos datos, Gabriel puede preparar una revisión según tu previsión, tu presupuesto y lo que quieres mejorar.</p>
+</div>
+<form class="request-form" id="solicitud-form" aria-labelledby="solicitud" hidden>
+<div class="fields">
+<div class="field">
+<label for="prevision">Previsión de salud</label>
+<select id="prevision" name="prevision" required>
+<option value="">Selecciona una opción</option>
+<option>Fonasa</option>
+<option>Isapre</option>
+</select>
+</div>
+<div class="field" id="campo-isapre" hidden>
+<label for="isapre">¿En qué isapre estás?</label>
+<input type="text" id="isapre" name="isapre" maxlength="70" placeholder="Escribe el nombre" disabled>
+</div>
+<div class="field">
+<label for="renta">Renta mensual</label>
+<select id="renta" name="renta" required>
+<option value="">Selecciona un rango</option>
+<option>De $0 a $1.000.000</option>
+<option>Más de $1.000.000 y hasta $2.000.000</option>
+<option>Más de $2.000.000 y hasta $3.000.000</option>
+<option>Más de $3.000.000</option>
+</select>
+</div>
+<div class="field">
+<label for="telefono">Número de contacto</label>
+<input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" placeholder="+56 9 1234 5678" maxlength="24" required>
+</div>
+<div class="field">
+<label for="email">Correo electrónico</label>
+<input type="email" id="email" name="email" autocomplete="email" placeholder="tu@correo.cl" maxlength="150" required>
+</div>
+<div class="field field-wide">
+<label for="prioridad">¿Qué quieres mejorar? <span class="optional">(opcional)</span></label>
+<select id="prioridad" name="prioridad">
+<option value="">Selecciona si lo tienes claro</option>
+<option>Quiero pagar menos</option>
+<option>Busco mejor cobertura</option>
+<option>Quiero revisar una clínica específica</option>
+</select>
+</div>
+</div>
+<p class="form-note">Podrás revisar los datos. Gabriel los recibirá cuando tú envíes el mensaje desde WhatsApp.</p>
+<button class="button" type="submit">Revisar mis datos</button>
+<div class="request-preview" id="resumen" hidden>
+<h3 id="resumen-titulo" tabindex="-1">Revisa tu solicitud</h3>
+<p id="resumen-texto"></p>
+<a class="button dark" id="enviar-whatsapp">Abrir WhatsApp</a>
+</div>
+</form>
+<noscript><div class="request-fallback"><p>Para solicitar tu revisión, contacta directamente a Gabriel.</p><a href="https://wa.me/56954505267?text=Hola%20Gabriel%2C%20vengo%20de%20Mira%20Tu%20Plan%20y%20quiero%20revisar%20mi%20plan%20de%20salud.">Hablar por WhatsApp</a></div></noscript>
+</div>
+</section>
+<section class="section faq" id="preguntas">
+<div class="wrap faq-grid">
+<h2>Preguntas frecuentes</h2>
+<div>
+<details><summary>¿La revisión tiene algún costo?</summary><p>Sí. La revisión y la recomendación son gratuitas. Tú decides si quieres hacer algún cambio.</p></details>
+<details><summary>¿Puedo consultar si estoy en Fonasa?</summary><p>Sí. Cuéntame dónde te atiendes y qué necesitas cubrir para revisar qué alternativas se ajustan a tu situación.</p></details>
+<details><summary>¿Qué necesito para empezar?</summary><p>Completa el formulario con tu previsión, rango de renta mensual y datos de contacto. Si estás en una isapre, también te preguntaré cuál.</p></details>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap foot">
+<div class="advisor">
+<div class="advisor-photo">
+<img src="assets/gabriel-roa.png" width="1744" height="902" loading="lazy" decoding="async" alt="Retrato de Gabriel Roa">
+</div>
+<div>
+<h2 class="advisor-name">Gabriel Roa</h2>
+<p class="advisor-role">Asesor de salud</p>
+<p class="footer-brand">Mira Tu Plan</p>
+</div>
+</div>
+<a href="https://www.instagram.com/gaboroa.asesorsalud/">@gaboroa.asesorsalud</a>
+</div>
+</footer>
+
+<script>
+const form = document.querySelector('#solicitud-form');
+const prevision = document.querySelector('#prevision');
+const isapre = document.querySelector('#isapre');
+const isapreField = document.querySelector('#campo-isapre');
+const phone = document.querySelector('#telefono');
+const preview = document.querySelector('#resumen');
+const previewText = document.querySelector('#resumen-texto');
+const whatsapp = document.querySelector('#enviar-whatsapp');
+
+function updateIsapreField() {
+  const needsIsapre = prevision.value === 'Isapre';
+  isapreField.hidden = !needsIsapre;
+  isapre.disabled = !needsIsapre;
+  isapre.required = needsIsapre;
+  if (!needsIsapre) isapre.setCustomValidity('');
+}
+
+function invalidatePreview() {
+  preview.hidden = true;
+  previewText.textContent = '';
+  whatsapp.removeAttribute('href');
+}
+
+prevision.addEventListener('change', updateIsapreField);
+phone.addEventListener('input', () => phone.setCustomValidity(''));
+isapre.addEventListener('input', () => isapre.setCustomValidity(''));
+form.addEventListener('input', invalidatePreview);
+form.addEventListener('change', invalidatePreview);
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const digits = phone.value.replace(/[^0-9]/g, '');
+  const validPhone = /^\+?[0-9(). -]+$/.test(phone.value.trim()) &&
+    digits.length >= 8 && digits.length <= 15;
+  phone.setCustomValidity(validPhone ? '' : 'Ingresa un teléfono válido de 8 a 15 dígitos.');
+  isapre.setCustomValidity(isapre.required && !isapre.value.trim() ? 'Escribe el nombre de tu isapre.' : '');
+  if (!form.reportValidity()) return;
+
+  const data = new FormData(form);
+  const lines = [
+    'Hola Gabriel, quiero solicitar una revisión gratuita de mi plan de salud.',
+    '',
+    'Previsión: ' + data.get('prevision')
+  ];
+  if (data.has('isapre')) lines.push('Isapre: ' + data.get('isapre').trim());
+  lines.push('Renta mensual: ' + data.get('renta'));
+  lines.push('Número de contacto: ' + data.get('telefono').trim());
+  lines.push('Correo: ' + data.get('email').trim());
+  if (data.get('prioridad')) lines.push('Prioridad: ' + data.get('prioridad'));
+
+  const message = lines.join('\n');
+  previewText.textContent = message;
+  whatsapp.href = 'https://wa.me/56954505267?text=' + encodeURIComponent(message);
+  preview.hidden = false;
+  document.querySelector('#resumen-titulo').focus();
+});
+
+updateIsapreField();
+form.hidden = false;
+</script>
+</body>
+</html>
