@@ -1,0 +1,42 @@
+:root{color-scheme:light;--ink:#102654;--muted:#435373;--line:#d4e0f8;--blue:#edf3ff;--brand-blue:#1652f0;--brand-blue-hover:#123dc2;--accent:#00c26e;--accent-hover:#00ab61;--paper:#fff;font-family:"Aptos","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#f7faff}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.6}
+a{color:inherit;text-underline-offset:.23em}
+a:focus-visible{outline:3px solid #1652f0;outline-offset:5px}
+.wrap{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+.narrow{width:min(720px,calc(100% - 64px));margin-inline:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:9px;flex:none;text-decoration:none}
+.brand-symbol,.brand-wordmark{display:block;background-image:url("miratuplan-logo.png");background-repeat:no-repeat}
+.brand-symbol{width:46px;aspect-ratio:190/112;background-size:673.684% auto;background-position:8.99% 27.48%}
+.brand-wordmark{width:137px;aspect-ratio:520/106;background-size:246.154% auto;background-position:42.24% 26.23%}
+nav{display:flex;align-items:center;gap:26px;font-size:.95rem;font-weight:650}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:11px 20px;border-radius:10px;background:var(--brand-blue);color:#fff;font-weight:800;text-decoration:none;line-height:1.25}
+.button:hover{background:var(--brand-blue-hover)}
+.button.dark{background:var(--accent);color:var(--ink)}
+.button.dark:hover{background:var(--accent-hover)}
+.page-head{background:var(--blue);border-bottom:1px solid var(--line);padding-block:clamp(40px,7vw,80px)}
+.kicker{font-size:.9rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#123dc2;margin:0 0 12px}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.05em;line-height:1.05;margin:0}
+.meta{color:var(--muted);margin:14px 0 0}
+.posts{list-style:none;padding:0;margin:0;display:grid;gap:20px;padding-block:clamp(36px,6vw,64px)}
+.posts li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.posts h2{font-size:1.4rem;letter-spacing:-.03em;line-height:1.2;margin:0 0 6px}
+.posts h2 a{text-decoration:none}
+.posts h2 a:hover{text-decoration:underline}
+.posts p{color:var(--muted);margin:0}
+article{padding-block:clamp(36px,6vw,64px)}
+article h2{font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.04em;line-height:1.15;margin:40px 0 10px}
+article p{margin:0 0 16px;font-size:1.08rem}
+.myth{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:99px;padding:4px 12px;margin-bottom:8px}
+.myth.m{background:#ffe7a8;color:#5a3d00}
+.myth.r{background:#c9f5df;color:#00512d}
+.cta{background:var(--ink);color:#fff;border-radius:20px;padding:clamp(22px,4vw,36px);margin-top:44px}
+.cta h2{color:#fff;margin:0 0 8px}
+.cta p{color:#e0ebff}
+footer{padding-block:28px;background:#fff;border-top:1px solid var(--line);font-size:.95rem}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){.wrap,.narrow{width:calc(100% - 36px)}.bar{min-height:65px;gap:12px}nav{gap:0}nav>a:not(.button){display:none}.bar .button{font-size:.85rem;min-height:42px;padding:8px 12px}.brand-symbol{width:34px}.brand-wordmark{width:104px}}
