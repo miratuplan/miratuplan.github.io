@@ -11,8 +11,13 @@
 <meta property="og:image" content="https://miratuplan.cl/assets/gabriel-roa-retrato.jpg">
 <meta property="og:url" content="https://miratuplan.cl/">
 <meta property="og:locale" content="es_CL">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/gabriel-roa-retrato.jpg" fetchpriority="high">
 <style>
+@font-face {font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/inter.woff2") format("woff2")}
 :root {
   color-scheme: light;
   --ink:#102654;
@@ -28,7 +33,7 @@
   --paper:#fff;
   --bg:#f7faff;
   --radius:14px;
-  font-family: "Aptos", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, system-ui, sans-serif;
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, system-ui, sans-serif;
   color:var(--ink);
   background:var(--bg);
 }
@@ -123,7 +128,7 @@ h1 {font-size:clamp(2.75rem,6vw,5.2rem);letter-spacing:-.045em;line-height:1.02;
 .request h2 {margin-bottom:14px}
 .request-intro p,.form-note {color:var(--muted)}
 .request-intro .alt {margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-.request-intro .alt a {color:var(--ink);font-weight:750}
+.request-intro .alt a {color:var(--ink);font-weight:750;padding-block:12px;margin-block:-12px}
 .request-form,.request-fallback {background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);box-shadow:0 16px 36px #1026540d}
 .fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .field label {display:block;font-weight:750;margin-bottom:6px}
@@ -177,6 +182,7 @@ footer {padding-block:32px;background:var(--ink);color:#fff}
   .advisor-card figure {aspect-ratio:1}
   .advisor-card .who {padding:4px 0}
   .compare-grid,.faq-grid,.request-grid {grid-template-columns:1fr}
+  .compare-grid>div:last-child {order:-1}
   .steps {grid-template-columns:1fr}
   nav>a:not(.button) {display:none}
 }
@@ -263,7 +269,7 @@ footer {padding-block:32px;background:var(--ink);color:#fff}
 <p>Tres pasos, todo en línea. Tú decides si cambias o no.</p>
 </div>
 <ol class="steps">
-<li><h3>Completa tu solicitud</h3><p>Indica tu previsión, rango de renta y datos de contacto. Podrás revisar el resumen antes de enviarlo por WhatsApp.</p></li>
+<li><h3>Completa tu solicitud</h3><p>Indica tu previsión, rango de renta y un número de contacto. Podrás revisar el resumen antes de enviarlo por WhatsApp.</p></li>
 <li><h3>Comparo según tus prioridades</h3><p>Reviso tu presupuesto, la cobertura que necesitas y las clínicas que usas para identificar alternativas que te sirvan.</p></li>
 <li><h3>Recibe una recomendación</h3><p>Te explico cuánto pagarías y qué cambiaría en tu cobertura. Si te conviene mantener tu plan, te lo digo directo.</p></li>
 </ol>
@@ -307,8 +313,8 @@ footer {padding-block:32px;background:var(--ink);color:#fff}
 <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" placeholder="+56 9 1234 5678…" maxlength="24" required>
 </div>
 <div class="field">
-<label for="email">Correo electrónico</label>
-<input type="email" id="email" name="email" autocomplete="email" spellcheck="false" autocapitalize="off" placeholder="tu@correo.cl…" maxlength="150" required>
+<label for="email">Correo electrónico <span class="optional">(opcional)</span></label>
+<input type="email" id="email" name="email" autocomplete="email" spellcheck="false" autocapitalize="off" placeholder="tu@correo.cl…" maxlength="150">
 </div>
 <div class="field field-wide">
 <label for="prioridad">¿Qué quieres mejorar? <span class="optional">(opcional)</span></label>
@@ -409,7 +415,7 @@ form.addEventListener('submit', (event) => {
   if (data.has('isapre')) lines.push('Isapre: ' + data.get('isapre').trim());
   lines.push('Renta mensual: ' + data.get('renta'));
   lines.push('Número de contacto: ' + data.get('telefono').trim());
-  lines.push('Correo: ' + data.get('email').trim());
+  if (data.get('email').trim()) lines.push('Correo: ' + data.get('email').trim());
   if (data.get('prioridad')) lines.push('Prioridad: ' + data.get('prioridad'));
 
   const message = lines.join('\n');
