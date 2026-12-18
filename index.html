@@ -327,7 +327,8 @@ footer {padding-block:32px;background:var(--ink);color:#fff}
 </select>
 </div>
 </div>
-<p class="form-note">Podrás revisar los datos antes de enviarlos. Los recibo solo cuando tú envías el mensaje desde WhatsApp.</p>
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="sitio_web">No completar</label><input type="text" id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off"></div>
+<p class="form-note">Al pulsar «Revisar mis datos» recibo tu solicitud y te contacto para preparar tu revisión. Uso tus datos solo para eso. También puedes enviármelos por WhatsApp.</p>
 <button class="button" type="submit">Revisar mis datos</button>
 <div class="request-preview" id="resumen" hidden>
 <h3 id="resumen-titulo" tabindex="-1">Revisa tu solicitud</h3>
@@ -377,6 +378,22 @@ const phone = document.querySelector('#telefono');
 const preview = document.querySelector('#resumen');
 const previewText = document.querySelector('#resumen-texto');
 const whatsapp = document.querySelector('#enviar-whatsapp');
+// Web app de Google Apps Script que agrega cada solicitud a la planilla "Leads Miratuplan".
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxyoCtYDFKv9TrXjldkcgXIwcZDi-m2s5oPe4QBXwsNmMH2U5TN3EZcgI924-MqLNwuFA/exec';
+let lastSent = '';
+
+function saveToSheet(data) {
+  if (!SHEET_URL.startsWith('https://')) return;
+  const body = new URLSearchParams();
+  ['prevision', 'isapre', 'renta', 'telefono', 'email', 'prioridad', 'sitio_web'].forEach((key) => {
+    body.append(key, String(data.get(key) || '').trim());
+  });
+  body.append('pagina', location.href.split('#')[0]);
+  const payload = body.toString();
+  if (payload === lastSent) return;
+  lastSent = payload;
+  fetch(SHEET_URL, {method: 'POST', mode: 'no-cors', keepalive: true, body}).catch(() => { lastSent = ''; });
+}
 
 function updateIsapreField() {
   const needsIsapre = prevision.value === 'Isapre';
@@ -424,6 +441,7 @@ form.addEventListener('submit', (event) => {
   whatsapp.href = 'https://wa.me/56954505267?text=' + encodeURIComponent(message);
   preview.hidden = false;
   document.querySelector('#resumen-titulo').focus();
+  saveToSheet(data);
   if (window.goatcounter && window.goatcounter.count) {
     window.goatcounter.count({path: 'formulario-completado', title: 'Formulario completado', event: true});
   }
